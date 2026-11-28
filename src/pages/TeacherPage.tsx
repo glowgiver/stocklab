@@ -90,7 +90,7 @@ function ClassCard({ c, reload }: { c: TeacherClass; reload: () => Promise<void>
         </div>
       </details>
 
-      <Students classId={c.id} />
+      <Students classId={c.id} onChange={reload} />
 
       <ul className="mt-2 divide-y divide-slate-100">
         {c.rounds.map(r => <RoundRow key={r.id} r={r} act={act} />)}
