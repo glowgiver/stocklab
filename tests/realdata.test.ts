@@ -8,6 +8,7 @@ const MON_MORNING = '2026-11-30T09:00:00Z'
 
 const prices = (aapl: number) => ({
   AAPL: aapl, MSFT: 420, AMZN: 180, TSLA: 250, KO: 62, NKE: 95, DIS: 110, MCD: 290, URTH: 165,
+  JPM: 300, XOM: 110, JNJ: 160, BA: 180, WMT: 95, NEE: 80, NVDA: 140, NFLX: 900, VZ: 42, O: 58, SPY: 600, QQQ: 520, EEM: 45, VGK: 70, GLD: 240, TLT: 90, VNQ: 90, ICLN: 13, XLV: 140,
 })
 
 async function submitBuy(w: Awaited<ReturnType<typeof world>>, round: string, who: string, symbol: string, qty: number) {
@@ -33,7 +34,7 @@ describe('Echte Tagesschlusskurse (von der Lehrkraft eingetragen)', () => {
     const st: any = await rpc(w.db, w.teacher, 'teacher_price_status', id)
     expect(st.date).toBe('2026-11-27')           // Freitag; Do 26.11. war Thanksgiving
     expect(st.data_mode).toBe('external')
-    expect(st.missing).toHaveLength(9)
+    expect(st.missing).toHaveLength(28)
   })
 
   it('Demo mit echten Kursen ist nicht erlaubt (Tag vorspulen gibt es nur simuliert)', async () => {
@@ -54,13 +55,13 @@ describe('Echte Tagesschlusskurse (von der Lehrkraft eingetragen)', () => {
     await setNow(w.db, '2026-11-30T22:30:00Z')   // nach Börsenschluss, noch keine Kurse eingetragen
     const st: any = await rpc(w.db, w.teacher, 'teacher_price_status', round)
     expect(st.date).toBe(MON)
-    expect(st.missing).toHaveLength(9)
+    expect(st.missing).toHaveLength(28)
     expect(st.closed).toBe(true)
     const blocked: any = await rpc(w.db, w.teacher, 'teacher_settle_due', round)
     expect(blocked.map((x: any) => x.result)).toEqual(['blocked_missing_prices'])
 
     const saved: any = await rpc(w.db, w.teacher, 'teacher_set_prices', MON, prices(200), false)
-    expect(saved).toEqual({ saved: 9, missing: [] })
+    expect(saved).toEqual({ saved: 28, missing: [] })
     const done: any = await rpc(w.db, w.teacher, 'teacher_settle_due', round)
     expect(done.map((x: any) => x.result)).toEqual(['completed'])
     const row = (await w.db.query(`select price::float p, quantity q from executions`)).rows[0] as any

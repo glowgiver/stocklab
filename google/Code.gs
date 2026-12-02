@@ -11,7 +11,12 @@
  */
 var WERTE = [
   ['AAPL', 'NASDAQ:AAPL'], ['MSFT', 'NASDAQ:MSFT'], ['AMZN', 'NASDAQ:AMZN'], ['TSLA', 'NASDAQ:TSLA'],
-  ['KO', 'NYSE:KO'], ['NKE', 'NYSE:NKE'], ['DIS', 'NYSE:DIS'], ['MCD', 'NYSE:MCD'], ['URTH', 'NYSEARCA:URTH']
+  ['KO', 'NYSE:KO'], ['NKE', 'NYSE:NKE'], ['DIS', 'NYSE:DIS'], ['MCD', 'NYSE:MCD'],
+  ['JPM', 'NYSE:JPM'], ['XOM', 'NYSE:XOM'], ['JNJ', 'NYSE:JNJ'], ['BA', 'NYSE:BA'], ['WMT', 'NYSE:WMT'],
+  ['NEE', 'NYSE:NEE'], ['NVDA', 'NASDAQ:NVDA'], ['NFLX', 'NASDAQ:NFLX'], ['VZ', 'NYSE:VZ'], ['O', 'NYSE:O'],
+  ['URTH', 'NYSEARCA:URTH'], ['SPY', 'NYSEARCA:SPY'], ['QQQ', 'NASDAQ:QQQ'], ['EEM', 'NYSEARCA:EEM'],
+  ['VGK', 'NYSEARCA:VGK'], ['GLD', 'NYSEARCA:GLD'], ['TLT', 'NASDAQ:TLT'], ['VNQ', 'NYSEARCA:VNQ'],
+  ['ICLN', 'NASDAQ:ICLN'], ['XLV', 'NYSEARCA:XLV']
 ];
 var BOERSE = 'America/New_York';
 

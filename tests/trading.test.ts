@@ -57,7 +57,7 @@ describe('Startkurse', () => {
     const w = await world(1)
     await activeRound(w)
     const ov: any = await rpc(w.db, w.students.s1, 'my_overview')
-    expect(ov.assets.length).toBe(9)
+    expect(ov.assets.length).toBe(28)
     expect(ov.assets.every((a: any) => a.price > 0)).toBe(true)
   })
 })

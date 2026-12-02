@@ -201,10 +201,14 @@ function DecisionForm({ ov, assets, reload }: { ov: Overview; assets: AssetInfo[
             <div>
               <Label htmlFor="asset">{t('asset')}</Label>
               <Select id="asset" value={assetId} onChange={e => setAssetId(e.target.value)}>
-                {assets.map(a => (
-                  <option key={a.id} value={a.id}>
-                    {a.symbol} — {a.name} · {money(a.price, locale)}
-                  </option>
+                {(['stock', 'etf'] as const).map(kind => (
+                  <optgroup key={kind} label={kind === 'stock' ? t('groupStocks') : t('groupEtfs')}>
+                    {assets.filter(a => a.kind === kind).map(a => (
+                      <option key={a.id} value={a.id}>
+                        {a.symbol} — {a.name}{a.sector ? ` (${a.sector})` : ''} · {money(a.price, locale)}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </Select>
               {asset && (
