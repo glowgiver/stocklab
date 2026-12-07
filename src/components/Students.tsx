@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useApp } from '../app'
 import { Button, Input, Label, Notice } from './ui'
 
-interface Student { student_id: string; pseudonym: string; decisions?: number }
+interface Student { student_id: string; pseudonym: string; decisions?: number; course?: string | null }
 
 /** Lehrkraft: Pseudonyme einer Klasse und „Neues Passwort“. Das Passwort wird nur einmal gezeigt. */
 export default function Students({ classId, onChange }: { classId: string; onChange: () => Promise<void> }) {
@@ -25,6 +25,11 @@ export default function Students({ classId, onChange }: { classId: string; onCha
       const password = await backend.rpc<string>('teacher_reset_student_password', { p_student: s.student_id })
       setResult({ pseudonym: s.pseudonym, password })
     } catch (e) { setError(tError(e)) }
+  }
+
+  async function setCourse(s: Student, course: string) {
+    setError(null)
+    try { await backend.rpc('teacher_set_course', { p_student: s.student_id, p_course: course }); await load(true) } catch (e) { setError(tError(e)) }
   }
 
   async function remove(s: Student, confirmName: string | null) {
@@ -61,6 +66,12 @@ export default function Students({ classId, onChange }: { classId: string; onCha
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span>{s.pseudonym}</span>
                 <span className="flex gap-2">
+                  <select aria-label={`${t('courseCol')} ${s.pseudonym}`} className="rounded-lg border border-slate-300 bg-white px-2 text-sm"
+                    value={s.course ?? ''} onChange={e => setCourse(s, e.target.value)}>
+                    <option value="">{t('courseNone')}</option>
+                    <option value="A">{t('courseA')}</option>
+                    <option value="B">{t('courseB')}</option>
+                  </select>
                   <Button variant="secondary" onClick={() => reset(s)}>{t('newPassword')}</Button>
                   <Button variant="danger" onClick={() => askRemove(s)}>{t('removeStudent')}</Button>
                 </span>

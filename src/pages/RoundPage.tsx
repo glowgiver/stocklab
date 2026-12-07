@@ -4,6 +4,7 @@ import { useApp } from '../app'
 import { Badge, Button, Card, H2, Label, Notice, Select, Textarea } from '../components/ui'
 import type { PriceStatus, RoundDetail, TeacherDecision } from '../lib/types'
 import TipsCard from '../components/TipsCard'
+import CourseCompare from '../components/CourseCompare'
 import { formatDate, money, toCsv, weightedPercent } from '../lib/logic'
 
 export default function RoundPage() {
@@ -132,6 +133,8 @@ export default function RoundPage() {
         <Button variant="secondary" onClick={exportCsv} disabled={!d.decisions.length}>{t('exportCsv')}</Button>
       </div>
       {d.decisions.map(x => <DecisionRow key={x.id} x={x} reload={load} />)}
+
+      <CourseCompare roundId={id!} />
 
       <TipsCard roundId={id!} canEdit />
 

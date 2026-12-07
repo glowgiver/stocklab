@@ -10,7 +10,7 @@ insert into assets (symbol, name, kind, sector, description, base_price, volatil
  ('WMT',  'Walmart',             'stock', 'Retail',             'Largest US retailer: groceries and discount goods.',                   95.00, 0.0110, 0.00030),
  ('NEE',  'NextEra Energy',      'stock', 'Utilities',          'Electricity utility and large wind and solar operator.',               80.00, 0.0130, 0.00025),
  ('NVDA', 'NVIDIA',              'stock', 'Semiconductors',     'Computer chips for graphics and artificial intelligence.',            140.00, 0.0300, 0.00045),
- ('NFLX', 'Netflix',             'stock', 'Streaming',          'Subscription video streaming in almost every country.',               900.00, 0.0200, 0.00035),
+ ('NFLX', 'Netflix',             'stock', 'Streaming',          'Subscription video streaming in almost every country.',               60.00, 0.0200, 0.00035),
  ('VZ',   'Verizon',             'stock', 'Telecommunications', 'Mobile phone and broadband network operator.',                         42.00, 0.0100, 0.00015),
  ('O',    'Realty Income',       'stock', 'Real estate',        'Owns thousands of rented shops and pays rent-based dividends monthly.', 58.00, 0.0110, 0.00020),
  ('SPY',  'SPDR S&P 500 ETF',                    'etf', 'Index fund',    'The 500 largest US companies in one fund.',                                  600.00, 0.0, 0.0),

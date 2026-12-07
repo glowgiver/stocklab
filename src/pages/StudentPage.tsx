@@ -4,6 +4,7 @@ import { useApp } from '../app'
 import { Badge, Button, Card, H2, Input, Label, Notice, Segmented, Select, Textarea } from '../components/ui'
 import type { AssetInfo, HistoryItem, Overview } from '../lib/types'
 import TipsCard from '../components/TipsCard'
+import CourseCompare from '../components/CourseCompare'
 import { formatDate, formatDateTime, money, percent } from '../lib/logic'
 
 export default function StudentPage() {
@@ -135,6 +136,8 @@ function TradeView({ ov, reload }: { ov: Overview; reload: () => Promise<void> }
           </table>
         )}
       </Card>
+
+      <CourseCompare roundId={ov.round!.id} />
 
       <TipsCard roundId={ov.round!.id} canEdit={false} />
 
