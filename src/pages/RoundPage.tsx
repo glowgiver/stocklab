@@ -5,6 +5,7 @@ import { Badge, Button, Card, H2, Label, Notice, Select, Textarea } from '../com
 import type { PriceStatus, RoundDetail, TeacherDecision } from '../lib/types'
 import TipsCard from '../components/TipsCard'
 import CourseCompare from '../components/CourseCompare'
+import TopFive from '../components/TopFive'
 import { formatDate, money, toCsv, weightedPercent } from '../lib/logic'
 
 export default function RoundPage() {
@@ -135,6 +136,7 @@ export default function RoundPage() {
       {d.decisions.map(x => <DecisionRow key={x.id} x={x} reload={load} />)}
 
       <CourseCompare roundId={id!} />
+      <TopFive roundId={id!} />
 
       <TipsCard roundId={id!} canEdit />
 

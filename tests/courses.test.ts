@@ -21,8 +21,13 @@ describe('Kursvergleich', () => {
     expect(rows[1].return_invested).toBeNull()
     expect(JSON.stringify(rows)).not.toContain('s1')
 
+    const top: any[] = await rpc(w.db, w.students.s1, 'top_five', round)
+    expect(top).toHaveLength(4)
+    expect(Object.keys(top[0]).sort()).toEqual(['course', 'pseudonym', 'return_portfolio'])
+
     const stranger = await newUser(w.db, 'x')
     await expect(rpc(w.db, stranger, 'course_comparison', round)).rejects.toThrow(/forbidden/)
+    await expect(rpc(w.db, stranger, 'top_five', round)).rejects.toThrow(/forbidden/)
     await expect(rpc(w.db, w.students.s1, 'teacher_set_course', w.students.s2, 'B')).rejects.toThrow(/forbidden/)
   })
 })

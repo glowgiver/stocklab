@@ -2,7 +2,7 @@
 
 Kostenlose Börsensimulation für den Unterricht (Economics S1). Schüler/innen handeln mit
 10.000 $ virtuellem Geld, **begründen jede Entscheidung** und werten sie später aus.
-Es geht ums Nachdenken, nicht ums Gewinnen: keine Rendite-Rangliste, keine Streaks.
+Es geht ums Nachdenken, nicht ums Gewinnen: keine volle Rendite-Rangliste (nur eine Top 5 beider Kurse mit Pseudonymen), keine Streaks.
 
 Anbindung an den Lehrplan (S1): **2.1** Entscheiden mit Begründung und Opportunitätskosten ·
 **2.2** rational vs. emotional (Reflexion: Verlustangst? Herde?) · **4.1/4.2** Preisbildung durch

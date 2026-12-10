@@ -5,6 +5,7 @@ import { Badge, Button, Card, H2, Input, Label, Notice, Segmented, Select, Texta
 import type { AssetInfo, HistoryItem, Overview } from '../lib/types'
 import TipsCard from '../components/TipsCard'
 import CourseCompare from '../components/CourseCompare'
+import TopFive from '../components/TopFive'
 import { formatDate, formatDateTime, money, percent } from '../lib/logic'
 
 export default function StudentPage() {
@@ -138,6 +139,7 @@ function TradeView({ ov, reload }: { ov: Overview; reload: () => Promise<void> }
       </Card>
 
       <CourseCompare roundId={ov.round!.id} />
+      <TopFive roundId={ov.round!.id} />
 
       <TipsCard roundId={ov.round!.id} canEdit={false} />
 
